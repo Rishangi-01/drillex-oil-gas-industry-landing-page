@@ -163,7 +163,7 @@ export default function WhyChooseSection() {
       
             <motion.h2
               variants={fadeUp}
-              className="text-[30px] sm:text-[38px] md:text-[43px] xl:text-[46px] font-extrabold leading-[1.14] tracking-tight text-[#102b4b] text-center lg:text-left"
+              className="text-[27px] sm:text-[38px] md:text-[43px] xl:text-[46px] font-extrabold leading-[1.14] tracking-tight text-[#102b4b] text-center lg:text-left"
             >
               {whyChooseSectionData.titleFirstLine}
               <br className="hidden xl:block" />

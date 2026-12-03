@@ -45,9 +45,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 lg:pt-[75px]">
-        {/* ===================================
-            FOOTER MAIN CONTENT
-        ==================================== */}
+     
 
         <motion.div
           initial="hidden"
@@ -61,15 +59,12 @@ export default function Footer() {
               },
             },
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.35fr] gap-9 sm:gap-10 lg:gap-7 xl:gap-10"
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.35fr] gap-9 sm:gap-10 lg:gap-7 xl:gap-10"
         >
-          {/* ===================================
-              COLUMN 1 - LOGO & DESCRIPTION
-          ==================================== */}
 
           <motion.div
             variants={footerVariants}
-            className="lg:pr-7 lg:border-r border-white/20"
+            className="col-span-2 lg:col-span-1 lg:pr-7 lg:border-r border-white/20"
           >
             {/* Logo */}
             <Link
@@ -77,7 +72,7 @@ export default function Footer() {
               aria-label={footerData.logoAriaLabel}
               className="inline-flex items-center group"
             >
-              <div className="relative w-[235px] sm:w-[255px] h-[85px]">
+              <div className="relative w-[190px] sm:w-[230px] lg:w-[285px] h-[65px] lg:h-[85px]">
                 <Image
                   src={footerData.logo}
                   alt={footerData.logoAlt}
@@ -157,7 +152,7 @@ export default function Footer() {
               COLUMN 4 - CONTACT INFORMATION
           ==================================== */}
 
-          <motion.div variants={footerVariants} className="lg:pl-1">
+          <motion.div variants={footerVariants} className="col-span-2 lg:col-span-1 lg:pl-1">
             <FooterHeading title={footerData.contactTitle} />
 
             <div className="mt-5 space-y-4">
@@ -216,7 +211,7 @@ export default function Footer() {
 
           {/* Copyright */}
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 py-5 sm:py-6">
-            <p className="text-[13px] sm:text-[15px] text-[#e0e5ee] text-center sm:text-left">
+            <p className="text-[12px] sm:text-[15px] text-[#e0e5ee] text-center sm:text-left">
               {footerData.copyright}<a href={footerData.designedByHref} target="_blank" rel="noopener noreferrer" className="text-[#f58220] hover:underline">
                 {footerData.designedBy}
               </a>

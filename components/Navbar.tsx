@@ -1,18 +1,16 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Phone,
-  Menu,
-  X,
-} from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { navbarData } from "@/data";
 
-const navLinks = navbarData.navigation.map((item) => ({ name: item.label, href: item.href }));
+const navLinks = navbarData.navigation.map((item) => ({
+  name: item.label,
+  href: item.href,
+}));
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
@@ -54,7 +52,7 @@ export default function Navbar() {
         root: null,
         rootMargin: "-30% 0px -60% 0px",
         threshold: 0,
-      }
+      },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -65,27 +63,49 @@ export default function Navbar() {
   // Smooth scrolling
   const handleNavigation = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
   ) => {
+    // Allow normal navigation for external and page links
+    if (!href.startsWith("#")) {
+      setMenuOpen(false);
+      return;
+    }
+
     e.preventDefault();
 
-    const target = document.querySelector(href);
+    const target = document.getElementById(href.slice(1));
 
-    if (target) {
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+    if (!target) return;
 
-      setActiveSection(href.replace("#", ""));
-      setMenuOpen(false);
+    // Close mobile menu first
+    setMenuOpen(false);
 
-      window.history.replaceState(null, "", href);
-    }
+    // Update active navigation
+    setActiveSection(href.slice(1));
+
+    // Wait for mobile menu closing animation
+    setTimeout(
+      () => {
+        const header = document.getElementById("main-navbar");
+        const headerHeight = header?.offsetHeight || 90;
+
+        const targetPosition =
+          target.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+        window.scrollTo({
+          top: Math.max(0, targetPosition),
+          behavior: "smooth",
+        });
+
+        window.history.replaceState(null, "", href);
+      },
+      menuOpen ? 400 : 0,
+    );
   };
 
   return (
     <motion.header
+      id="main-navbar"
       initial={{ opacity: 0, y: -35 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
@@ -97,7 +117,6 @@ export default function Navbar() {
     >
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex items-center justify-between min-h-[90px] lg:min-h-[105px]">
-
           {/* Logo */}
           <Link
             href="#home"
@@ -174,7 +193,11 @@ export default function Navbar() {
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             className="lg:hidden flex items-center justify-center w-11 h-11 rounded-xl bg-[#fff3e9] text-[#ed680d] hover:bg-[#ed680d] hover:text-white transition-all duration-300"
-            aria-label={menuOpen ? navbarData.closeMenuAriaLabel : navbarData.openMenuAriaLabel}
+            aria-label={
+              menuOpen
+                ? navbarData.closeMenuAriaLabel
+                : navbarData.openMenuAriaLabel
+            }
             aria-expanded={menuOpen}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -201,13 +224,11 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden bg-white border-t border-gray-100 shadow-xl"
+            className="absolute top-full left-0 right-0 w-full lg:hidden overflow-hidden bg-white border-t border-gray-100 shadow-xl"
           >
             <nav className="max-w-[1440px] mx-auto px-5 sm:px-8 py-5 flex flex-col">
-
               {navLinks.map((link, index) => {
-                const isActive =
-                  activeSection === link.href.slice(1);
+                const isActive = activeSection === link.href.slice(1);
 
                 return (
                   <motion.a
@@ -238,7 +259,9 @@ export default function Navbar() {
               {/* Mobile Contact Button */}
               <Link
                 href={navbarData.contactButton.href}
-                onClick={(e) => handleNavigation(e, navbarData.contactButton.href)}
+                onClick={(e) =>
+                  handleNavigation(e, navbarData.contactButton.href)
+                }
                 className="flex items-center justify-center gap-2 mt-5 py-3.5 rounded-xl bg-[#ed680d] text-white font-semibold hover:bg-[#d95700] transition-all duration-300"
               >
                 <Phone size={18} />
