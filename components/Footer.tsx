@@ -106,8 +106,8 @@ export default function Footer() {
             <FooterHeading title={footerData.columns[0].title} />
 
             <ul className="mt-5 space-y-[13px]">
-              {footerData.columns[0].items.map((link) => (
-                <li key={link.label}>
+              {footerData.columns[0].items.map((link, index) => (
+                <li key={index}>
                   <Link
                     href={link.href}
                     className="group inline-flex items-center gap-3 text-[14px] sm:text-[16px] text-[#d6deea] transition-all duration-300 hover:text-[#f58220] hover:translate-x-1"
@@ -135,8 +135,8 @@ export default function Footer() {
             <FooterHeading title={footerData.columns[1].title} />
 
             <ul className="mt-5 space-y-[13px]">
-              {footerData.columns[1].items.map((link) => (
-                <li key={link.label}>
+              {footerData.columns[1].items.map((link, index) => (
+                <li key={index}>
                   <Link
                     href={link.href}
                     className="group inline-flex items-center gap-3 text-[14px] sm:text-[16px] text-[#d6deea] transition-all duration-300 hover:text-[#f58220] hover:translate-x-1"
@@ -161,11 +161,11 @@ export default function Footer() {
             <FooterHeading title={footerData.contactTitle} />
 
             <div className="mt-5 space-y-4">
-              {footerData.contactItems.map((item) => {
+              {footerData.contactItems.map((item, index) => {
                 const Icon = footerContactIcons[item.icon as keyof typeof footerContactIcons];
                 return (
                   <a
-                    key={item.label}
+                    key={index}
                     href={item.href}
                     target={item.label === "Address" ? "_blank" : undefined}
                     rel={item.label === "Address" ? "noopener noreferrer" : undefined}
@@ -178,7 +178,7 @@ export default function Footer() {
                     />
                     <span className={`leading-[1.55] ${item.label === "Email" ? "break-all" : ""}`}>
                       {item.lines.map((line, index) => (
-                        <span key={line}>
+                        <span key={index}>
                           {line}
                           {index < item.lines.length - 1 && <><br /></>}
                         </span>

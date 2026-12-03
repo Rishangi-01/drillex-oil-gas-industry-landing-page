@@ -196,7 +196,7 @@ export default function WhyChooseSection() {
 
               {whyChooseSectionData.reasons.map((reason, index) => (
                 <motion.div
-                  key={reason.id}
+                  key={index}
                   variants={fadeUp}
                   whileHover={{ x: 7 }}
                   transition={{ duration: 0.3 }}

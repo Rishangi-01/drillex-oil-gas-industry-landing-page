@@ -420,8 +420,10 @@ export default function ContactSection() {
                       {contactSectionDataNew.form.subjectPlaceholder}
                     </option>
 
-                    {contactSectionDataNew.form.subjects.map((subject) => (
-                      <option key={subject} value={subject}>{subject}</option>
+                    {contactSectionDataNew.form.subjects.map((subject, index) => (
+                      <option key={index} value={subject}>
+                        {subject}
+                      </option>
                     ))}
 
                   </select>

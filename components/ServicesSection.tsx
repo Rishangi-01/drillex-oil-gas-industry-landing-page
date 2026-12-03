@@ -89,9 +89,9 @@ export default function ServicesSection() {
           }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
         >
-          {servicesSectionData.items.map((service) => (
+          {servicesSectionData.items.map((service, index) => (
             <motion.div
-              key={service.id}
+              key={index}
               variants={cardVariants}
               whileHover={{
                 y: -7,

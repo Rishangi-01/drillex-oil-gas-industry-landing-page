@@ -137,7 +137,7 @@ export default function ProjectsSection() {
             className="!pb-4"
           >
             {sliderProjects.map((project, index) => (
-              <SwiperSlide key={`${project.id}-${index}`}>
+              <SwiperSlide key={index}>
                 <motion.article
                   whileHover={{ y: -7 }}
                   transition={{ duration: 0.35 }}
@@ -198,7 +198,7 @@ export default function ProjectsSection() {
           <div className="flex justify-center items-center gap-3 mt-7">
             {projects.map((project, index) => (
               <button
-                key={project.id}
+                key={index}
                 type="button"
                 onClick={() => {
                   swiperInstance?.slideToLoop(index);

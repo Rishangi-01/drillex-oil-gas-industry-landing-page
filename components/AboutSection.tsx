@@ -194,7 +194,7 @@ export default function AboutSection() {
 
                 return (
                   <motion.div
-                    key={feature.title}
+                    key={index}
                     whileHover={{ y: -7 }}
                     transition={{ duration: 0.3 }}
                     className={`flex flex-col items-center text-center px-2 sm:px-4 ${

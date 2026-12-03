@@ -161,9 +161,9 @@ export default function TestimonialsSection() {
 
                 {/* Star Rating */}
                 <div className="flex items-center gap-1 mt-2">
-                  {[1, 2, 3, 4, 5].map((star) => (
+                  {[1, 2, 3, 4, 5].map((star, index) => (
                     <Star
-                      key={star}
+                      key={index}
                       size={21}
                       strokeWidth={1}
                       fill="#ed8b00"
@@ -232,14 +232,14 @@ export default function TestimonialsSection() {
               className="testimonial-gallery"
             >
 
-              {gallery.map((item) => (
-                <SwiperSlide key={item.id}>
+              {gallery.map((item, index) => (
+                <SwiperSlide key={index}>
 
                   <div className="grid grid-cols-2 gap-3 sm:gap-4">
 
                     {item.images.map((image, index) => (
                       <div
-                        key={image.src}
+                        key={index}
                         className="group relative w-full aspect-[0.85/1] sm:aspect-[0.88/1] lg:aspect-[0.83/1] xl:aspect-[0.85/1] overflow-hidden rounded-[18px] sm:rounded-[22px] bg-gray-100"
                       >
 

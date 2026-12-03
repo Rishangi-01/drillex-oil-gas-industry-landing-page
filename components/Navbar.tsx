@@ -125,7 +125,7 @@ export default function Navbar() {
 
               return (
                 <motion.a
-                  key={link.name}
+                  key={index}
                   href={link.href}
                   onClick={(e) => handleNavigation(e, link.href)}
                   initial={{ opacity: 0, y: -12 }}
@@ -211,7 +211,7 @@ export default function Navbar() {
 
                 return (
                   <motion.a
-                    key={link.name}
+                    key={index}
                     href={link.href}
                     onClick={(e) => handleNavigation(e, link.href)}
                     initial={{ opacity: 0, x: -20 }}

@@ -149,7 +149,7 @@ export default function HeroSection() {
 
               return (
                 <motion.div
-                  key={service.title}
+                  key={index}
                   whileHover={{
                     y: -6,
                     transition: { duration: 0.3 },
