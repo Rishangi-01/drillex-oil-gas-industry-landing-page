@@ -65,7 +65,7 @@ export default function WhyChooseSection() {
             
             <motion.div
               variants={fadeUp}
-              className="absolute -top-4 -left-3 sm:-top-5 sm:-left-5 w-[38%] h-[58%] border-t-[12px] sm:border-t-[16px] border-l-[12px] sm:border-l-[16px] border-[#ed710b] z-0"
+              className="absolute -top-4 -left-4 sm:-top-5 sm:-left-5 w-[38%] h-[58%] border-t-[12px] sm:border-t-[16px] border-l-[12px] sm:border-l-[16px] border-[#ed710b] z-0"
             />
 
             {/* Main Image */}
@@ -121,16 +121,6 @@ export default function WhyChooseSection() {
               </div>
 
             </motion.div>
-
-
-      
-            <motion.div
-              initial={{ scaleY: 0, opacity: 0 }}
-              whileInView={{ scaleY: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="absolute top-0 left-0 w-[36%] h-[4px] bg-[#ed710b] origin-left z-20"
-            />
 
           </motion.div>
 
