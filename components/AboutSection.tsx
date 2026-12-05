@@ -142,9 +142,6 @@ export default function AboutSection() {
               variants={fadeUp}
               className="flex items-center gap-4 sm:gap-5 mb-8 sm:mb-9"
             >
-              <span className="text-[48px] sm:text-[56px] lg:text-[62px] leading-none font-extrabold tracking-tight text-[#102b4b]">
-                {aboutSectionData.sectionNumber}
-              </span>
 
               <span className="text-[#e96d0a] text-[16px] sm:text-lg font-bold uppercase tracking-[0.08em] whitespace-nowrap">
                 {aboutSectionData.eyebrow}

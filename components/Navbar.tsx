@@ -116,7 +116,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex items-center justify-between min-h-[90px] lg:min-h-[105px]">
+        <div className="flex items-center justify-between min-h-[90px] lg:min-h-[90px]">
           {/* Logo */}
           <Link
             href="#home"
@@ -130,15 +130,15 @@ export default function Navbar() {
               width={300}
               height={96}
               priority
-              className="w-[190px] sm:w-[230px] lg:w-[285px] h-auto object-contain"
+              className="w-[170px] sm:w-[205px] lg:w-[245px] h-auto object-contain"
             />
           </Link>
 
           {/* Desktop Divider */}
-          <div className="hidden lg:block w-[2px] h-12 bg-gray-300/90 mx-8 xl:mx-10" />
+          <div className="hidden lg:block w-[2px] h-12 bg-gray-300/90 mx-5 xl:mx-7" />
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex flex-1 items-center justify-between gap-3">
+          <nav className="hidden lg:flex flex-1 items-center justify-between gap-2">
             {navLinks.map((link, index) => {
               const isActive = activeSection === link.href.slice(1);
 
@@ -182,7 +182,7 @@ export default function Navbar() {
           <Link
             href={navbarData.contactButton.href}
             onClick={(e) => handleNavigation(e, navbarData.contactButton.href)}
-            className="hidden lg:flex items-center justify-center gap-2.5 ml-7 xl:ml-9 px-5 xl:px-6 py-3.5 rounded-xl bg-[#ed680d] text-white font-semibold text-[15px] whitespace-nowrap shadow-md shadow-orange-500/20 hover:bg-[#d95700] hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 transition-all duration-300"
+            className="hidden lg:flex items-center justify-center gap-2.5 ml-5 xl:ml-7 px-5 xl:px-6 py-3.5 rounded-xl bg-[#ed680d] text-white font-semibold text-[15px] whitespace-nowrap shadow-md shadow-orange-500/20 hover:bg-[#d95700] hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 transition-all duration-300"
           >
             <Phone size={17} fill="white" />
             {navbarData.contactButton.label}

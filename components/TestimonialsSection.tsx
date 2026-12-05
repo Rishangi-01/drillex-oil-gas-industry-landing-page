@@ -19,13 +19,21 @@ import {
 import { testimonialsSectionData } from "@/data";
 
 const gallery = testimonialsSectionData.gallery;
-const testimonial = testimonialsSectionData.testimonial;
+const testimonials = testimonialsSectionData.items;
 
 export default function TestimonialsSection() {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  const currentTestimonial =
+    testimonials[activeIndex % testimonials.length] ?? {
+      quote: testimonialsSectionData.testimonial.quote,
+      name: testimonialsSectionData.testimonial.name,
+      role: testimonialsSectionData.testimonial.position,
+      avatar: testimonialsSectionData.testimonial.avatar,
+    };
 
   return (
     <section
@@ -107,74 +115,61 @@ export default function TestimonialsSection() {
             </span>
 
 
-            {/* Testimonial Text */}
+            {/* Testimonial Text & Client Details */}
             <AnimatePresence mode="wait">
               <motion.div
-                key="george-quote"
+                key={activeIndex}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.4 }}
               >
                 <blockquote className="mt-2 text-[16px] sm:text-[18px] lg:text-[19px] italic leading-[1.55] font-medium text-[#202a37]">
-                  {testimonial.quote}
+                  {currentTestimonial.quote}
                 </blockquote>
+
+                {/* Client Details */}
+                <div className="flex items-center gap-5 mt-8">
+                  {/* Client Avatar */}
+                  <div className="relative shrink-0 w-[90px] h-[90px] sm:w-[104px] sm:h-[104px] rounded-full overflow-hidden border-[3px] border-[#f0f2f4] shadow-md">
+                    <Image
+                      src={currentTestimonial.avatar}
+                      alt={currentTestimonial.name}
+                      fill
+                      sizes="104px"
+                      className="object-cover"
+                    />
+                  </div>
+
+                  {/* Orange Divider */}
+                  <div className="w-[3px] h-[76px] bg-[#ed710b] rounded-full" />
+
+                  {/* Client Information */}
+                  <div className="min-w-0">
+                    <h3 className="text-[20px] sm:text-[23px] font-extrabold text-[#102b4b]">
+                      {currentTestimonial.name}
+                    </h3>
+
+                    <p className="text-[14px] sm:text-[16px] text-[#626873] mt-1">
+                      {currentTestimonial.role}
+                    </p>
+
+                    {/* Star Rating */}
+                    <div className="flex items-center gap-1 mt-2">
+                      {[1, 2, 3, 4, 5].map((star, index) => (
+                        <Star
+                          key={index}
+                          size={21}
+                          strokeWidth={1}
+                          fill="#ed8b00"
+                          color="#ed8b00"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </motion.div>
             </AnimatePresence>
-
-
-            {/* Client Details */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="flex items-center gap-5 mt-8"
-            >
-
-              {/* Client Avatar */}
-              <div className="relative shrink-0 w-[90px] h-[90px] sm:w-[104px] sm:h-[104px] rounded-full overflow-hidden border-[3px] border-[#f0f2f4] shadow-md">
-                <Image
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
-                  fill
-                  sizes="104px"
-                  className="object-cover"
-                />
-              </div>
-
-
-              {/* Orange Divider */}
-              <div className="w-[3px] h-[76px] bg-[#ed710b] rounded-full" />
-
-
-              {/* Client Information */}
-              <div className="min-w-0">
-
-                <h3 className="text-[20px] sm:text-[23px] font-extrabold text-[#102b4b]">
-                  {testimonial.name}
-                </h3>
-
-                <p className="text-[14px] sm:text-[16px] text-[#626873] mt-1">
-                  {testimonial.position}
-                </p>
-
-                {/* Star Rating */}
-                <div className="flex items-center gap-1 mt-2">
-                  {[1, 2, 3, 4, 5].map((star, index) => (
-                    <Star
-                      key={index}
-                      size={21}
-                      strokeWidth={1}
-                      fill="#ed8b00"
-                      color="#ed8b00"
-                    />
-                  ))}
-                </div>
-
-              </div>
-
-            </motion.div>
 
 
             {/* CUSTOM NAVIGATION */}

@@ -1913,6 +1913,20 @@
             "role": "Operations Manager",
             "avatar": "/images/george-mark.webp",
             "projectImage": "/images/refinery-expansion.webp"
+          },
+          {
+            "quote": "DRILLEX delivered our offshore infrastructure upgrade ahead of schedule with zero safety incidents. Their engineering precision and transparent communication made them an invaluable partner.",
+            "name": "Sarah Jenkins",
+            "role": "Director of Engineering",
+            "avatar": "/images/george-mark.webp",
+            "projectImage": "/images/offshore.webp"
+          },
+          {
+            "quote": "From initial site assessment to final commissioning, DRILLEX demonstrated unmatched reliability and technical depth. They consistently exceed industry standards on every project.",
+            "name": "David Thorne",
+            "role": "VP of Energy Operations",
+            "avatar": "/images/george-mark.webp",
+            "projectImage": "/images/refinery-expansion.webp"
           }
         ],
         "sectionId": "testimonials",
